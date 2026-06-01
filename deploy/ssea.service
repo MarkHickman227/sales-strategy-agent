@@ -1,0 +1,15 @@
+[Unit]
+Description=Sales Strategy and Execution Agent Dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/ssea
+EnvironmentFile=/root/ssea/.env
+ExecStart=/usr/bin/python3 /root/ssea/run_dashboard.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

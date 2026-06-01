@@ -1,0 +1,6 @@
+# Caddy snippet for SSEA dashboard (add to /etc/caddy/Caddyfile)
+# Review for duplicate blocks before deploying: grep -n 'ssea' /etc/caddy/Caddyfile
+
+ssea.avaloncreativeltd.com {
+    reverse_proxy localhost:5063
+}

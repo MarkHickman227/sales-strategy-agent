@@ -1,0 +1,10 @@
+[Unit]
+Description=SSEA Planner Agent (Monday 07:00 UTC)
+Requires=ssea.service
+
+[Timer]
+OnCalendar=Mon *-*-* 07:00:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

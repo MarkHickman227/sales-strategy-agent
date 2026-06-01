@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h2>New Product</h2>
+  <form method="post" class="product-form js-working-form">
+    <label>Name<input name="name" required></label>
+    <label>Description<textarea name="description" required rows="4"></textarea></label>
+    <label>ICP<textarea name="icp" required rows="3"></textarea></label>
+    <label>Pricing tier
+      <select name="pricing_tier" required>
+        <option value="entry">entry</option>
+        <option value="core" selected>core</option>
+        <option value="premium">premium</option>
+      </select>
+    </label>
+    <label>Pricing value<input name="pricing_value" required placeholder="£2,500 one-time"></label>
+    <label>Positioning<textarea name="positioning" required rows="3"></textarea></label>
+    <button type="submit">Save Product</button>
+  </form>
+</section>
+{% endblock %}

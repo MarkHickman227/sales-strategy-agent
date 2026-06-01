@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+{% if not active_strategy %}
+<section class="flash flash-error">
+  <strong>No active strategy.</strong> Open <a href="{{ url_for('strategy_view') }}">Strategy</a>,
+  generate a strategy for a product, then click <strong>Activate Strategy</strong> before generating a plan.
+</section>
+{% endif %}
+
+<section>
+  <div class="toolbar">
+    <h2>Weekly Plan (HITL)</h2>
+    <form method="post" action="{{ url_for('run_planner') }}" class="js-working-form"><button type="submit" {% if not active_strategy %}disabled{% endif %}>Generate Plan</button></form>
+    <form method="post" action="{{ url_for('approve_all') }}" class="js-working-form"><button type="submit">Approve All</button></form>
+    <form method="post" action="{{ url_for('dispatch_approved') }}" class="js-working-form"><button type="submit">Dispatch Approved</button></form>
+  </div>
+  {% if plan %}
+  <p>Week commencing: {{ plan.week_commencing }} | Status: {{ plan.status }} | Tasks: {{ tasks|length }}</p>
+  {% endif %}
+  {% if mcp_mode == 'mock' %}
+  <p class="flash flash-info">MCP mode is <strong>mock</strong> — Approve + Dispatch will not send real emails until <code>SSEA_MCP_MODE=live</code>.</p>
+  {% endif %}
+  <p class="flash flash-info">Email and DM copy is written using <strong>behavioural psychology</strong> and <strong>communication architecture</strong> rules from your active strategy (loss framing, empathy-first, single CTA).</p>
+  {% for task in tasks %}
+  <article class="task-card">
+    <h3>{{ task.type }} — {{ task.channel }} — {{ task.target_segment }}</h3>
+    <p><strong>Status:</strong> {{ task.status }} | <strong>Approved:</strong> {{ task.approved_by_human }}</p>
+    {% if task.subject_line %}<p><strong>Subject:</strong> {{ task.subject_line }}</p>{% endif %}
+    <div class="plain-text">{{ task.copy }}</div>
+    {% if task.status == 'pending' %}
+    <form method="post" action="{{ url_for('approve_task', task_id=task.id) }}" class="js-working-form"><button type="submit">Approve</button></form>
+    <form method="post" action="{{ url_for('reject_task', task_id=task.id) }}" class="js-working-form">
+      <input name="note" placeholder="Rejection note">
+      <button type="submit">Reject</button>
+    </form>
+    {% endif %}
+  </article>
+  {% else %}
+  <p>No tasks yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}

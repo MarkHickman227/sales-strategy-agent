@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <div class="toolbar">
+    <h2>Adaptation Recommendations</h2>
+    <form method="post" action="{{ url_for('run_adaptation') }}" class="js-working-form"><button type="submit">Run Adaptation Agent</button></form>
+  </div>
+  {% for rec in recommendations %}
+  <article class="task-card">
+    <h3>{{ rec.failure_type | upper }}</h3>
+    <p>{{ rec.diagnosis }}</p>
+    <p><strong>Fix:</strong> {{ rec.specific_fix }}</p>
+    <p><strong>Rewrite:</strong> {{ rec.rewrite_instruction }}</p>
+    <p><strong>Status:</strong> {{ rec.status }}</p>
+    <form method="post" action="{{ url_for('adaptation_action', rec_id=rec.id, action='accepted') }}" class="js-working-form"><button type="submit">Accept</button></form>
+    <form method="post" action="{{ url_for('adaptation_action', rec_id=rec.id, action='rejected') }}" class="js-working-form"><button type="submit">Reject</button></form>
+  </article>
+  {% else %}
+  <p>No adaptation recommendations yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}

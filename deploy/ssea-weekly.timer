@@ -1,0 +1,10 @@
+[Unit]
+Description=SSEA Weekly Monitor Cycle (Friday 17:00 UTC)
+Requires=ssea.service
+
+[Timer]
+OnCalendar=Fri *-*-* 17:00:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

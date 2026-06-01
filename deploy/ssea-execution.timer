@@ -1,0 +1,10 @@
+[Unit]
+Description=SSEA Execution Agent (every 15 minutes)
+Requires=ssea.service
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+
+[Install]
+WantedBy=timers.target

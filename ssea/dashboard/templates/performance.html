@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <div class="toolbar">
+    <h2>Performance</h2>
+    <form method="post" action="{{ url_for('run_monitor') }}" class="js-working-form"><button type="submit">Run Monitor Agent</button></form>
+  </div>
+  <canvas id="metricsChart" width="800" height="320"></canvas>
+  <table>
+    <thead>
+      <tr><th>Week</th><th>Emails Sent</th><th>Open Rate</th><th>Reply Rate</th><th>Meetings</th></tr>
+    </thead>
+    <tbody>
+      {% for metric in metrics %}
+      <tr>
+        <td>{{ metric.week_commencing }}</td>
+        <td>{{ metric.emails_sent }}</td>
+        <td>{{ '%.1f'|format(metric.open_rate * 100) }}%</td>
+        <td>{{ '%.1f'|format(metric.reply_rate * 100) }}%</td>
+        <td>{{ metric.meetings_booked }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<script>
+window.SSEA_METRICS = {{ metrics | tojson }};
+</script>
+<script src="{{ url_for('static', filename='charts.js') }}"></script>
+{% endblock %}

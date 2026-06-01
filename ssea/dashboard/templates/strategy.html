@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="toolbar">
+  <h2>Strategy Overview</h2>
+  <a href="{{ url_for('create_product') }}"><button type="button">Add Product</button></a>
+</section>
+
+{% if products %}
+<section>
+  <h3>Products</h3>
+  <ul>
+    {% for product in products %}
+    <li>
+      <strong>{{ product.name }}</strong> — {{ product.pricing_tier }} / {{ product.pricing_value }}
+      <form method="post" action="{{ url_for('generate_strategy', product_id=product.id) }}" class="js-working-form" style="display:inline">
+        <button type="submit">Generate Strategy</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if drafts %}
+<section>
+  <h3>Draft Strategies</h3>
+  <ul class="strategy-list">
+    {% for draft in drafts %}
+    <li>
+      <strong>{{ draft.product_name }}</strong> (draft)
+      <a href="{{ url_for('strategy_view', id=draft.id) }}">View</a>
+      <form method="post" action="{{ url_for('activate_strategy', strategy_id=draft.id) }}" class="js-working-form" style="display:inline">
+        <button type="submit">Activate</button>
+      </form>
+      <form method="post" action="{{ url_for('delete_strategy', strategy_id=draft.id) }}" class="js-working-form" style="display:inline"
+            onsubmit="return confirm('Delete this draft strategy?');">
+        <button type="submit" class="btn-danger">Delete</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if strategy %}
+<section>
+  <h2>{% if strategy.status == 'active' %}Active{% else %}Selected{% endif %} Strategy</h2>
+  <p><strong>Product:</strong> {{ strategy.product_name or strategy.product_id }}</p>
+  <p><strong>Status:</strong> {{ strategy.status }}</p>
+
+  {% if strategy.research_summary %}
+  <h3>Research Summary</h3>
+  <div class="plain-text">{{ strategy.research_summary }}</div>
+  {% endif %}
+
+  <h3>Pain Points</h3>
+  <div class="plain-text">{{ strategy.pain_points | plain_pain_points }}</div>
+
+  <h3>Channels</h3>
+  <div class="plain-text">{{ strategy.channels | plain_channels }}</div>
+
+  <h3>Messaging Framework</h3>
+  <div class="plain-text">{{ strategy.messaging_framework | plain_messaging }}</div>
+
+  <h3>Psychological Trigger Map</h3>
+  <div class="plain-text">{{ strategy.psychological_trigger_map | plain_triggers }}</div>
+
+  <div class="toolbar">
+    {% if strategy.status == 'draft' %}
+    <form method="post" action="{{ url_for('activate_strategy', strategy_id=strategy.id) }}" class="js-working-form">
+      <button type="submit">Activate Strategy</button>
+    </form>
+    {% endif %}
+    <form method="post" action="{{ url_for('delete_strategy', strategy_id=strategy.id) }}" class="js-working-form"
+          onsubmit="return confirm('Delete this strategy and its plans?');">
+      <button type="submit" class="btn-danger">Delete Strategy</button>
+    </form>
+  </div>
+</section>
+{% elif not drafts %}
+<p>No strategy yet. Add a product and click Generate Strategy.</p>
+{% endif %}
+
+{% if all_strategies %}
+<section>
+  <h3>All Strategies</h3>
+  <table>
+    <thead>
+      <tr><th>Product</th><th>Status</th><th>Created</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for s in all_strategies %}
+      <tr>
+        <td>{{ s.product_name }}</td>
+        <td>{{ s.status }}</td>
+        <td>{{ s.created_at }}</td>
+        <td>
+          <a href="{{ url_for('strategy_view', id=s.id) }}">View</a>
+          {% if s.status == 'draft' %}
+          <form method="post" action="{{ url_for('activate_strategy', strategy_id=s.id) }}" class="js-working-form" style="display:inline">
+            <button type="submit">Activate</button>
+          </form>
+          {% endif %}
+          <form method="post" action="{{ url_for('delete_strategy', strategy_id=s.id) }}" class="js-working-form" style="display:inline"
+                onsubmit="return confirm('Delete this strategy?');">
+            <button type="submit" class="btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+{% endblock %}

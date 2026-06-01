@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SSEA Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div id="working-overlay" class="working-overlay hidden" aria-hidden="true" aria-live="polite">
+    <div class="working-box">Working</div>
+  </div>
+
+  <header>
+    <h1>Sales Strategy & Execution Agent</h1>
+    <nav>
+      <a href="{{ url_for('strategy_view') }}">Strategy</a>
+      <a href="{{ url_for('plan_view') }}">Weekly Plan</a>
+      <a href="{{ url_for('performance_view') }}">Performance</a>
+      <a href="{{ url_for('adaptation_view') }}">Adaptation</a>
+      <a href="{{ url_for('replies_view') }}">Replies</a>
+      <a href="{{ url_for('tasks_view') }}">Task Log</a>
+    </nav>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <p class="flash flash-{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='working.js') }}"></script>
+</body>
+</html>

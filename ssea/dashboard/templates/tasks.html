@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <div class="toolbar">
+    <h2>Task Log</h2>
+    <a href="{{ url_for('export_tasks_csv') }}">Export CSV</a>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Type</th><th>Channel</th><th>Segment</th><th>Status</th><th>Approved</th><th>Sent At</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for task in tasks %}
+      <tr>
+        <td>{{ task.id[:8] }}...</td>
+        <td>{{ task.type }}</td>
+        <td>{{ task.channel }}</td>
+        <td>{{ task.target_segment }}</td>
+        <td>{{ task.status }}</td>
+        <td>{{ task.approved_by_human }}</td>
+        <td>{{ task.sent_at or '-' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

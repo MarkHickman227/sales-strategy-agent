@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h2>Unclear Replies — Manual Review</h2>
+  {% for event in unclear %}
+  <article class="task-card">
+    <p><strong>Channel:</strong> {{ event.channel }} | <strong>Task:</strong> {{ event.task_id[:8] }}...</p>
+    <pre>{{ event.raw_reply }}</pre>
+    <form method="post" action="{{ url_for('classify_reply_manual', event_id=event.id, classification='interested') }}"><button type="submit">Interested</button></form>
+    <form method="post" action="{{ url_for('classify_reply_manual', event_id=event.id, classification='not_interested') }}"><button type="submit">Not Interested</button></form>
+    <form method="post" action="{{ url_for('classify_reply_manual', event_id=event.id, classification='unsubscribe') }}"><button type="submit">Unsubscribe</button></form>
+  </article>
+  {% else %}
+  <p>No unclear replies.</p>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>Recent Reply Events</h2>
+  <table>
+    <thead><tr><th>When</th><th>Channel</th><th>Classification</th><th>Preview</th></tr></thead>
+    <tbody>
+      {% for event in all_replies %}
+      <tr>
+        <td>{{ event.created_at }}</td>
+        <td>{{ event.channel }}</td>
+        <td>{{ event.classification }}</td>
+        <td>{{ event.raw_reply[:80] }}...</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

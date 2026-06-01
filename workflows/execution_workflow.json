@@ -1,0 +1,41 @@
+{
+  "name": "SSEA Execution Agent",
+  "description": "Dispatch approved tasks via Gmail/LinkedIn MCP with rate limits and HITL gate",
+  "nodes": [
+    {
+      "name": "Cron - Every 15 minutes",
+      "type": "n8n-nodes-base.cron",
+      "parameters": {
+        "triggerTimes": {
+          "item": [{ "mode": "everyX", "value": 15, "unit": "minutes" }]
+        }
+      }
+    },
+    {
+      "name": "Fetch Approved Tasks",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.SSEA_DASHBOARD_BASE_URL}}/tasks",
+        "authentication": "basicAuth"
+      }
+    },
+    {
+      "name": "Dispatch Approved",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.SSEA_DASHBOARD_BASE_URL}}/tasks/dispatch-approved",
+        "authentication": "basicAuth"
+      }
+    }
+  ],
+  "connections": {
+    "Cron - Every 15 minutes": {
+      "main": [[{ "node": "Fetch Approved Tasks", "type": "main", "index": 0 }]]
+    },
+    "Fetch Approved Tasks": {
+      "main": [[{ "node": "Dispatch Approved", "type": "main", "index": 0 }]]
+    }
+  }
+}
